@@ -1,0 +1,265 @@
+%-------------------------
+% Resume in Latex (Bahasa Indonesia)
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+% pdfTeX-only helper; skipped on XeTeX engines (tectonic) so the file still builds there
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+\fi
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+%\usepackage[defaultfam]{montserrat}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\ifdefined\pdfgentounicode
+  \pdfgentounicode=1
+\fi
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+% Short paragraph under a heading (no bullet), then bullets follow
+\newcommand{\resumeIntro}[1]{\item[]\small{#1 \vspace{-2pt}}}
+% Skills line at the end of a role
+\newcommand{\resumeSkills}[1]{\item[]\small{\textit{Skills: #1} \vspace{-2pt}}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  VERSION SWITCH  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \onepagetrue  = versi 1 halaman (default)
+% \onepagefalse = versi 2 halaman (detail lengkap)
+\newif\ifonepage
+\onepagefalse
+%--------------------------------------------------------------------------
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Muhammad Faiz Assariy} \\ \vspace{1pt}
+    \small +62-8969-1358-817 $|$ \href{mailto:faiz.assariy@gmail.com}{\underline{faiz.assariy@gmail.com}} $|$
+    \href{https://linkedin.com/in/faiz-assariy}{\underline{linkedin.com/in/faiz-assariy}} $|$
+    \href{https://github.com/Izizizzz}{\underline{github.com/Izizizzz}} $|$
+    \href{https://faiz.assariy.id}{\underline{faiz.assariy.id}}
+\end{center}
+
+%-----------SUMMARY-----------
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     Lulusan Teknologi Rekayasa Komputer (IPK 3.52) dengan pengalaman pada sistem tertanam, mekatronika, administrasi Linux, dan computer vision. Mengembangkan robotika pertanian dari prototipe hingga uji lapangan.
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Pendidikan}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {IPB University $|$ IPK 3.52/4.00}{Bogor, Jawa Barat}
+      {Sarjana Terapan (D4) Teknologi Rekayasa Komputer}{Agu. 2022 -- Sep. 2026}
+    \ifonepage\else
+    \resumeSubheading
+      {MAN 14 Jakarta}{Jakarta Timur, DKI Jakarta}
+      {Jurusan IPA}{Agu. 2019 -- Apr. 2022}
+    \fi
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Pengalaman}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Asisten Peneliti $|$ Product Engineer}{Jan. 2024 -- Nov. 2025}
+      {IPB University}{Bogor, Jawa Barat}
+      \resumeItemListStart
+        \resumeItem{Memimpin pengembangan ANTRAC, UGV pertanian berbasis AI yang terpilih sebagai 1 dari 3 inovasi IPB University pada Mei 2025; bertanggung jawab atas desain mekanik, perakitan, dan integrasi.}
+        \resumeItem{Membangun subsistem perangkat keras, firmware, dan mekanik untuk ANTRAC serta SoltarinE, stasiun pengisian tenaga surya untuk mesin pertanian listrik.}
+      \ifonepage\else
+        \resumeItem{Membuat model 3D dan perakitan solar tracker SoltarinE dengan kendali aktuator linear berbasis mikrokontroler.}
+      \fi
+        \resumeItem{Mengoordinasikan tim multidisiplin lintas mekanik, elektronika, dan perangkat lunak.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Asisten Praktikum $|$ Perangkat Keras, Lunak, Jaringan \& Mekanik}{Jun. 2023 -- Agu. 2026}
+      {IPB University}{Bogor, Jawa Barat}
+      \resumeItemListStart
+        \resumeItem{Memfasilitasi $\pm$100 sesi praktikum pada 7 mata kuliah untuk kelompok 10--30 mahasiswa, mencakup prototipe ESP32, integrasi IoT, dan computer vision.}
+        \resumeItem{Menyusun modul praktikum dan menilai kerja laboratorium dengan umpan balik individual; mengajarkan pendekatan akar masalah sistematis untuk diagnosis kerusakan perangkat keras.}
+      \ifonepage\else
+        \resumeItem{Menjadi pengajar sesi ``Pengantar IoT dengan ESP32'' bagi siswa SMKN 4 Bogor dalam program Micro Teaching Education.}
+      \fi
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Magang Teknik}{Agu. 2025 -- Des. 2025}
+      {IPB University}{Bogor, Jawa Barat}
+      \resumeItemListStart
+        \resumeItem{Menyusun Panduan dan Jadwal Perawatan bengkel, mengaudit inventaris bahan habis pakai untuk pengajuan restock, serta merancang SOP peminjaman alat yang kini dipakai sehari-hari di laboratorium.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------ORGANISATIONAL EXPERIENCE-----------
+\ifonepage\else
+\section{Organisasi}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Staf Divisi Software, Hardware, dan Jaringan}{Sep. 2023 -- Agu. 2024}
+      {Himavo Micro-IT, IPB University}{Bogor, Jawa Barat}
+      \resumeItemListStart
+        \resumeItem{Memberikan pelatihan IoT praktis kepada siswa sekolah menengah atas sebagai bagian dari program pengabdian teknologi divisi.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\fi
+
+%-----------PROJECTS-----------
+\section{Proyek}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Stasiun Penyemprot Pestisida Terintegrasi UGV} (Tugas Akhir) $|$ \emph{IoT, Server Linux, Mekanik}}{2026}
+          \resumeItemListStart
+            \resumeItem{Membangun stasiun penyemprotan terkendali dosis yang mencampur fungisida berdasarkan Indeks Keparahan antraknosa dari ANTRAC, dengan akurasi dosis 87.7--91.6\%.}
+            \resumeItem{Dipublikasikan di JASTH; dikendalikan melalui tautan Wi-Fi 50\,m selama uji lapangan.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{ANTRAC $|$ UGV Deteksi Antraknosa berbasis AI} $|$ \emph{Computer Vision, Edge Computing, Mekatronika}}{2025}
+          \resumeItemListStart
+            \resumeItem{Melatih detektor YOLOv8 pada dataset daun cabai beranotasi Roboflow dan menerapkannya pada Jetson Nano.}
+          \resumeItemListEnd
+    \ifonepage\else
+      \resumeProjectHeading
+          {\textbf{Deteksi Antraknosa Cabai menggunakan YOLOv8} $|$ \emph{Python, YOLOv8, Roboflow, Jetson Nano}}{2025}
+          \resumeItemListStart
+            \resumeItem{Membangun pipeline dataset secara menyeluruh: anotasi, augmentasi, pelatihan, dan inferensi on-device untuk penilaian keparahan secara real-time.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Robot Aplikator Fungisida} $|$ \emph{Mekatronika, Sistem Tertanam}}{2024}
+          \resumeItemListStart
+            \resumeItem{Memimpin tim mahasiswa multidisiplin melalui tahap kebutuhan, tata letak mekanik, elektronika, dan pengembangan mikrokontroler.}
+          \resumeItemListEnd
+    \fi
+    \resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publikasi dan Kekayaan Intelektual}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{JASTH (2026)}{: Development of a pesticide spraying station for integration with the ANTRAC UGV.} \\
+     \textbf{E3S Web of Conferences 577, 01011 (2024)}{: SoltarinE --- solar charging station eco friendly as a charging solution for electric farm machinery.} \\
+     \textbf{Paten P00202406961 (2024, terbit 2026)}{: sistem kendali gerak kamera untuk pemantauan ikan air tawar.} \\
+     \textbf{Hak Cipta 000759678 (2025)}{: sistem lokomosi robot berbasis mikrokontroler untuk lahan pertanian kering.}
+    }}
+ \end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Keahlian Teknis}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Pemrograman}{: Python, C/C++, Shell, Git} \\
+     \textbf{AI}{: YOLOv8, Roboflow, logika fuzzy, orkestrasi agen LLM} \\
+     \textbf{Sistem Tertanam}{: ESP32, STM32, Arduino, Raspberry Pi, Jetson Nano, UART, I2C, SPI, Modbus, PWM} \\
+     \textbf{Mekanik dan CAD}{: Fusion 360, Onshape, cetak 3D, gambar rakitan, uji tegangan, permesinan, pengelasan} \\
+     \textbf{PCB}{: KiCad, EasyEDA, soldering SMD, integritas sinyal} \\
+     \textbf{Jaringan \& Cloud}{: Cisco (CCNA), MikroTik, MQTT, WebSocket, TCP/IP, DHCP, DNS, Azure, DigitalOcean}
+    \ifonepage\else
+     \\ \textbf{Perkakas}{: VS Code, Arduino IDE, Jupyter Notebook, Proteus, Figma, WinBox, Cisco Packet Tracer}
+    \fi
+    }}
+ \end{itemize}
+
+%-----------CERTIFICATION-----------
+\section{Sertifikasi}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{BNSP Hardware Installation Supervisor (2026 -- 2029)} $|$ \textbf{Cisco CCNAv7} $|$ \textbf{CCNA Enterprise}
+    }}
+ \end{itemize}
+\end{document}

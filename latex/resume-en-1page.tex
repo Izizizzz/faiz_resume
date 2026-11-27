@@ -1,0 +1,265 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+% pdfTeX-only helper; skipped on XeTeX engines (tectonic) so the file still builds there
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+\fi
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+%\usepackage[defaultfam]{montserrat}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\ifdefined\pdfgentounicode
+  \pdfgentounicode=1
+\fi
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+% Short paragraph under a heading (no bullet), then bullets follow
+\newcommand{\resumeIntro}[1]{\item[]\small{#1 \vspace{-2pt}}}
+% Skills line at the end of a role
+\newcommand{\resumeSkills}[1]{\item[]\small{\textit{Skills: #1} \vspace{-2pt}}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  VERSION SWITCH  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \onepagetrue  = 1-page cut (default, for most applications)
+% \onepagefalse = 2-page full detail (R&D, academic, government applications)
+\newif\ifonepage
+\onepagetrue
+%--------------------------------------------------------------------------
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Muhammad Faiz Assariy} \\ \vspace{1pt}
+    \small +62-8969-1358-817 $|$ \href{mailto:faiz.assariy@gmail.com}{\underline{faiz.assariy@gmail.com}} $|$
+    \href{https://linkedin.com/in/faiz-assariy}{\underline{linkedin.com/in/faiz-assariy}} $|$
+    \href{https://github.com/Izizizzz}{\underline{github.com/Izizizzz}} $|$
+    \href{https://faiz.assariy.id}{\underline{faiz.assariy.id}}
+\end{center}
+
+%-----------SUMMARY-----------
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     Computer Engineering Technology graduate (GPA 3.52) working across embedded systems, mechatronics, Linux administration, and computer vision. Shipped field-deployed agricultural robotics from prototype through field trials.
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {IPB University $|$ GPA 3.52/4.00}{Bogor, West Java}
+      {Bachelor of Applied Science (D4) in Computer Engineering Technology}{Aug. 2022 -- Sep. 2026}
+    \ifonepage\else
+    \resumeSubheading
+      {MAN 14 Jakarta}{East Jakarta, DKI Jakarta}
+      {Science Major}{Aug. 2019 -- Apr. 2022}
+    \fi
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Research Assistant $|$ Product Engineer}{Jan. 2024 -- Nov. 2025}
+      {IPB University}{Bogor, West Java}
+      \resumeItemListStart
+        \resumeItem{Led end-to-end development of ANTRAC, an AI-enabled agricultural UGV selected as 1 of 3 IPB University technology innovations showcased in May 2025; owned the mechanical design, assembly, and integration.}
+        \resumeItem{Built the hardware, firmware, and mechanical subsystems for ANTRAC and for SoltarinE, a solar charging station for electric farm machinery.}
+      \ifonepage\else
+        \resumeItem{Created the 3D model and assembly of SoltarinE's solar tracker, with microcontroller-based linear actuator control.}
+      \fi
+        \resumeItem{Coordinated a multidisciplinary team across mechanical, electronics, and software workstreams.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Teaching Assistant $|$ Hardware, Software, Network \& Mechanical}{June 2023 -- Aug. 2026}
+      {IPB University}{Bogor, West Java}
+      \resumeItemListStart
+        \resumeItem{Facilitated $\pm$100 practicum sessions across 7 courses for groups of 10--30 students, covering ESP32 prototyping, IoT integration, and computer vision.}
+        \resumeItem{Authored practicum modules and graded lab work with individual feedback on circuits, code, and results; taught a systematic root-cause approach to hardware fault diagnosis.}
+      \ifonepage\else
+        \resumeItem{Ran the hardware instructor session ``Introduction to IoT with ESP32'' for SMKN 4 Bogor students as part of the Micro Teaching Education program.}
+      \fi
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Engineering Intern}{Aug. 2025 -- Dec. 2025}
+      {IPB University}{Bogor, West Java}
+      \resumeItemListStart
+        \resumeItem{Wrote the workshop's Maintenance Guide and Schedule, audited consumables inventory against it to issue restocking requests, and designed the equipment borrowing SOP now used in daily laboratory operation.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------ORGANISATIONAL EXPERIENCE-----------
+\ifonepage\else
+\section{Organisational}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Staff, Software, Hardware, and Network Division}{Sep. 2023 -- Aug. 2024}
+      {Himavo Micro-IT, IPB University}{Bogor, West Java}
+      \resumeItemListStart
+        \resumeItem{Delivered hands-on IoT training to high school students, contributing to the division's community technology outreach program.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\fi
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{UGV-Integrated Pesticide Spraying Station} (Final Project) $|$ \emph{IoT, Linux Server, Mechanical}}{2026}
+          \resumeItemListStart
+            \resumeItem{Built a dose-controlled spraying station that mixes fungicide from ANTRAC's anthracnose Severity Index, holding 87.7--91.6\% delivered-dose accuracy.}
+            \resumeItem{Published in JASTH; controlled over a 50\,m Wi-Fi link during field trials.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{ANTRAC $|$ AI Anthracnose Detection UGV} $|$ \emph{Computer Vision, Edge Computing, Mechatronics}}{2025}
+          \resumeItemListStart
+            \resumeItem{Trained a YOLOv8 detector on a Roboflow-annotated chili-leaf dataset and deployed it to the robot's Jetson Nano.}
+          \resumeItemListEnd
+    \ifonepage\else
+      \resumeProjectHeading
+          {\textbf{Chili Anthracnose Detection using YOLOv8} $|$ \emph{Python, YOLOv8, Roboflow, Jetson Nano}}{2025}
+          \resumeItemListStart
+            \resumeItem{Built the dataset pipeline end to end: annotation, augmentation, training, and on-device inference for real-time severity grading.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Fungicide Applicator Robot} $|$ \emph{Mechatronics, Embedded Systems}}{2024}
+          \resumeItemListStart
+            \resumeItem{Led a multidisciplinary student team through requirements, mechanical layout, electronics, and microcontroller development.}
+          \resumeItemListEnd
+    \fi
+    \resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publications and Intellectual Property}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{JASTH (2026)}{: Development of a pesticide spraying station for integration with the ANTRAC UGV.} \\
+     \textbf{E3S Web of Conferences 577, 01011 (2024)}{: SoltarinE --- solar charging station eco friendly as a charging solution for electric farm machinery.} \\
+     \textbf{Patent P00202406961 (2024, published 2026)}{: camera-motion control system for freshwater fish monitoring.} \\
+     \textbf{Copyright 000759678 (2025)}{: microcontroller-based robot locomotion system for dryland agriculture.}
+    }}
+ \end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming}{: Python, C/C++, Shell, Git} \\
+     \textbf{AI}{: YOLOv8, Roboflow, fuzzy logic, LLM agent orchestration} \\
+     \textbf{Embedded}{: ESP32, STM32, Arduino, Raspberry Pi, Jetson Nano, UART, I2C, SPI, Modbus, PWM} \\
+     \textbf{Mechanical and CAD}{: Fusion 360, Onshape, 3D printing, assembly drawing, static stress analysis, machining, welding} \\
+     \textbf{PCB}{: KiCad, EasyEDA, SMD soldering, signal integrity} \\
+     \textbf{Networking and Cloud}{: Cisco (CCNA), MikroTik RouterOS, MQTT, WebSocket, TCP/IP, DHCP, DNS, Azure, DigitalOcean}
+    \ifonepage\else
+     \\ \textbf{Tools}{: VS Code, Arduino IDE, Jupyter Notebook, Proteus, Figma, WinBox, Cisco Packet Tracer}
+    \fi
+    }}
+ \end{itemize}
+
+%-----------CERTIFICATION-----------
+\section{Certification}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{BNSP Hardware Installation Supervisor (2026 -- 2029)} $|$ \textbf{Cisco CCNAv7} $|$ \textbf{CCNA Enterprise}
+    }}
+ \end{itemize}
+\end{document}
