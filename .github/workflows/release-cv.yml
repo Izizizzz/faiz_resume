@@ -1,0 +1,92 @@
+name: Build and Release CV
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'latex/resume-en-2page.tex'
+      - 'latex/resume-id-2page.tex'
+      - '.github/workflows/release-cv.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-cv
+  cancel-in-progress: true
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    env:
+      TECTONIC_VERSION: '0.15.0'
+    steps:
+      - name: Checkout faiz_resume
+        uses: actions/checkout@v4
+
+      - name: Cache Tectonic packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: ${{ runner.os }}-tectonic-${{ env.TECTONIC_VERSION }}-${{ hashFiles('latex/resume-en-2page.tex', 'latex/resume-id-2page.tex') }}
+          restore-keys: |
+            ${{ runner.os }}-tectonic-${{ env.TECTONIC_VERSION }}-
+
+      - name: Install Tectonic ${{ env.TECTONIC_VERSION }} and pdfinfo
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Compile EN and ID 2-page CVs
+        run: |
+          mkdir -p dist
+          tectonic -X compile latex/resume-en-2page.tex --outdir dist
+          tectonic -X compile latex/resume-id-2page.tex --outdir dist
+
+          cp dist/resume-en-2page.pdf dist/Muhammad-Faiz-Assariy-CV.pdf
+          cp dist/resume-id-2page.pdf dist/Muhammad_Faiz_Assariy-resume-ID.pdf
+
+          for f in dist/Muhammad-Faiz-Assariy-CV.pdf dist/Muhammad_Faiz_Assariy-resume-ID.pdf; do
+            test -s "$f"
+            pdfinfo "$f" | grep -E 'Pages:'
+          done
+
+      - name: Upload PDFs to rolling 'latest' release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest \
+              dist/Muhammad-Faiz-Assariy-CV.pdf \
+              dist/Muhammad_Faiz_Assariy-resume-ID.pdf \
+              --clobber
+            gh release edit latest \
+              --notes "Automated build from ${{ github.sha }}"
+          else
+            gh release create latest \
+              dist/Muhammad-Faiz-Assariy-CV.pdf \
+              dist/Muhammad_Faiz_Assariy-resume-ID.pdf \
+              --target "${{ github.sha }}" \
+              --title "Latest CV & Resume" \
+              --notes "Automated build from ${{ github.sha }}"
+          fi
+
+      - name: Trigger faiz-portfolio deploy
+        env:
+          PORTFOLIO_DISPATCH_TOKEN: ${{ secrets.PORTFOLIO_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "${PORTFOLIO_DISPATCH_TOKEN:-}" ]; then
+            echo "::warning::PORTFOLIO_DISPATCH_TOKEN secret is not configured; skipping repository_dispatch to Izizizzz/faiz-portfolio."
+            exit 0
+          fi
+          GH_TOKEN="$PORTFOLIO_DISPATCH_TOKEN" gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            /repos/Izizizzz/faiz-portfolio/dispatches \
+            -f event_type=cv-updated
