@@ -69,10 +69,8 @@
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+\newcommand{\resumeItem}[1]{%
+  \item\small{#1\vspace{-2pt}}%
 }
 
 \newcommand{\resumeSubheading}[4]{
@@ -100,9 +98,9 @@
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
 % Short paragraph under a heading (no bullet), then bullets follow
-\newcommand{\resumeIntro}[1]{\item[]\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeIntro}[1]{\item[]\small{#1\vspace{-2pt}}}
 % Skills line at the end of a role
-\newcommand{\resumeSkills}[1]{\item[]\small{\textit{Skills: #1} \vspace{-2pt}}}
+\newcommand{\resumeSkills}[1]{\item[]\small{\textit{Skills: #1}\vspace{-2pt}}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 

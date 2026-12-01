@@ -18,6 +18,8 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{ragged2e}
 % pdfTeX-only helper; skipped on XeTeX engines (tectonic) so the file still builds there
 \ifdefined\pdfgentounicode
   \input{glyphtounicode}
@@ -69,10 +71,8 @@
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+\newcommand{\resumeItem}[1]{%
+  \item\small{#1\vspace{-2pt}}%
 }
 
 \newcommand{\resumeSubheading}[4]{
@@ -100,9 +100,9 @@
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
 % Short paragraph under a heading (no bullet), then bullets follow
-\newcommand{\resumeIntro}[1]{\item[]\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeIntro}[1]{\item[]\small{#1\vspace{-2pt}}}
 % Skills line at the end of a role
-\newcommand{\resumeSkills}[1]{\item[]\small{\textit{Skills: #1} \vspace{-2pt}}}
+\newcommand{\resumeSkills}[1]{\item[]\small{\textit{Skills: #1}\vspace{-2pt}}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -132,9 +132,9 @@
 \end{center}
 
 %-----------SUMMARY-----------
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     Computer Engineering Technology graduate (GPA 3.52) working across embedded systems, mechatronics, Linux administration, and computer vision. Shipped field-deployed agricultural robotics from prototype through field trials.
+ \begin{itemize}[leftmargin=0.15in, rightmargin=0.15in, label={}]
+    \small{\item{\centering
+     Embedded Systems and Mechatronics Engineer (Computer Engineering Technology graduate, GPA 3.52) with supporting to Linux Server, and Computer Vision. Shipped field-tested agricultural robotics from prototype through field trials.\par
     }}
  \end{itemize}
 
@@ -192,7 +192,7 @@
 \section{Organisational}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {Staff, Software, Hardware, and Network Division}{Sep. 2023 -- Aug. 2024}
+      {Member, Software, Hardware, and Network Division}{Sep. 2023 -- Aug. 2024}
       {Himavo Micro-IT, IPB University}{Bogor, West Java}
       \resumeItemListStart
         \resumeItem{Delivered hands-on IoT training to high school students, contributing to the division's community technology outreach program.}
@@ -203,14 +203,13 @@
 %-----------PROJECTS-----------
 \section{Projects}
     \resumeSubHeadingListStart
-      \resumeProjectHeading
-          {\textbf{UGV-Integrated Pesticide Spraying Station} (Final Project) $|$ \emph{IoT, Linux Server, Mechanical}}{2026}
+      \resumeProjectHeading 
+          {\textbf{\href{https://repository.ipb.ac.id/handle/123456789/179984}UGV-Integrated Pesticide Spraying Station} (Final Project) $|$ \emph{IoT, Linux Server, Mechanical}}{2026}
           \resumeItemListStart
-            \resumeItem{Built a dose-controlled spraying station that mixes fungicide from ANTRAC's anthracnose Severity Index, holding 87.7--91.6\% delivered-dose accuracy.}
-            \resumeItem{Published in JASTH; controlled over a 50\,m Wi-Fi link during field trials.}
+            \resumeItem{Built a dose-controlled spraying station that mixes fungicide from ANTRAC's anthracnose Severity Index, holding 87.7--91.6\% delivered-dose accuracy. Published in JASTH (First Author)}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{ANTRAC $|$ AI Anthracnose Detection UGV} $|$ \emph{Computer Vision, Edge Computing, Mechatronics}}{2025}
+          {\textbf{ANTRAC - AI Anthracnose Detection UGV} $|$ \emph{Computer Vision, Edge Computing, Mechatronics}}{2025}
           \resumeItemListStart
             \resumeItem{Trained a YOLOv8 detector on a Roboflow-annotated chili-leaf dataset and deployed it to the robot's Jetson Nano.}
           \resumeItemListEnd
@@ -232,8 +231,8 @@
 \section{Publications and Intellectual Property}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{JASTH (2026)}{: Development of a pesticide spraying station for integration with the ANTRAC UGV.} \\
-     \textbf{E3S Web of Conferences 577, 01011 (2024)}{: SoltarinE --- solar charging station eco friendly as a charging solution for electric farm machinery.} \\
+      \textbf{JASTH (2026)}\href{https://doi.org/10.62535/12w91802}{: Development of a pesticide spraying station for integration with the ANTRAC UGV.} \\
+      \textbf{E3S Web of Conferences 577, 01011 (2024)}\href{https://doi.org/10.1051/e3sconf/202457701011}{: SoltarinE: solar charging station eco friendly as a charging solution for electric farm machinery.} \\
      \textbf{Patent P00202406961 (2024, published 2026)}{: camera-motion control system for freshwater fish monitoring.} \\
      \textbf{Copyright 000759678 (2025)}{: microcontroller-based robot locomotion system for dryland agriculture.}
     }}
@@ -242,16 +241,15 @@
 %-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Programming}{: Python, C/C++, Shell, Git} \\
-     \textbf{AI}{: YOLOv8, Roboflow, fuzzy logic, LLM agent orchestration} \\
-     \textbf{Embedded}{: ESP32, STM32, Arduino, Raspberry Pi, Jetson Nano, UART, I2C, SPI, Modbus, PWM} \\
-     \textbf{Mechanical and CAD}{: Fusion 360, Onshape, 3D printing, assembly drawing, static stress analysis, machining, welding} \\
-     \textbf{PCB}{: KiCad, EasyEDA, SMD soldering, signal integrity} \\
-     \textbf{Networking and Cloud}{: Cisco (CCNA), MikroTik RouterOS, MQTT, WebSocket, TCP/IP, DHCP, DNS, Azure, DigitalOcean}
-    \ifonepage\else
-     \\ \textbf{Tools}{: VS Code, Arduino IDE, Jupyter Notebook, Proteus, Figma, WinBox, Cisco Packet Tracer}
-    \fi
+    \small{\item{\justifying
+     \textbf{Programming}{: Python, C/C++, Shell, Git;}
+     \textbf{AI}{: YOLOv8, Roboflow, fuzzy logic, LLM agent orchestration;} 
+     \textbf{Embedded}{: ESP32, STM32, Arduino, Raspberry Pi, Jetson Nano, UART, I2C, SPI, PWM;} 
+     \textbf{Mechanical and CAD}{: Fusion 360, Onshape, 3D printing, assembly drawing, static stress analysis, machining, welding;} 
+     \textbf{PCB}{: KiCad, EasyEDA, SMD soldering, signal integrity;} 
+     \textbf{Networking and Cloud}{: Cisco (CCNA), MikroTik RouterOS, MQTT, WebSocket, TCP/IP, DHCP, DNS, Azure, DigitalOcean;}
+     \textbf{Tools}{: VS Code, Arduino IDE, Jupyter Notebook, Proteus, Figma, WinBox, Cisco Packet Tracer}
+    \textbf{Soft Skills}{: critical thinking, creative problem solving, mentoring, technical communication, team leadership, cross-disciplinary collaboration}\par
     }}
  \end{itemize}
 
