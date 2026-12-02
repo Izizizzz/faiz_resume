@@ -19,9 +19,9 @@ for pair in main.tex:en main-id.tex:id; do
     flag=${v%%:*}; out=${v##*:}
     sed "s/^\\\\onepage\(true\|false\)$/\\\\onepage$flag/" "$src" > ._build.tex
     $T -X compile ._build.tex > /tmp/resume-build.log 2>&1 || { echo "$tag-$out FAILED"; grep -E '^error' /tmp/resume-build.log | head -5; exit 1; }
-    cp ._build.pdf "resume-$tag-$out.pdf"
-    cp ._build.tex "latex/resume-$tag-$out.tex"
-    printf '%-24s %s pp\n' "resume-$tag-$out.pdf" "$(pdfinfo "resume-$tag-$out.pdf" | awk '/^Pages/{print $2}')"
+    cp ._build.pdf "Muhammad_Faiz_Assariy_resume-$tag-$out.pdf"
+    cp ._build.tex "latex/Muhammad_Faiz_Assariy_resume-$tag-$out.tex"
+    printf '%-24s %s pp\n' "Muhammad_Faiz_Assariy_resume-$tag-$out.pdf" "$(pdfinfo "Muhammad_Faiz_Assariy_resume-$tag-$out.pdf" | awk '/^Pages/{print $2}')"
   done
 done
 rm -f ._build.tex ._build.pdf
