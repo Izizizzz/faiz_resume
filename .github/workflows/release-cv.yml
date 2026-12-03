@@ -77,16 +77,15 @@ jobs:
               --notes "Automated build from ${{ github.sha }}"
           fi
 
-      - name: Trigger faiz-portfolio deploy
+      - name: Trigger faiz-portfolio rebuild
         env:
-          PORTFOLIO_DISPATCH_TOKEN: ${{ secrets.PORTFOLIO_DISPATCH_TOKEN }}
+          PORTFOLIO_DEPLOY_HOOK: ${{ secrets.PORTFOLIO_DEPLOY_HOOK }}
         run: |
-          if [ -z "${PORTFOLIO_DISPATCH_TOKEN:-}" ]; then
-            echo "::warning::PORTFOLIO_DISPATCH_TOKEN secret is not configured; skipping repository_dispatch to Izizizzz/faiz-portfolio."
-            exit 0
+          if [ -z "${PORTFOLIO_DEPLOY_HOOK:-}" ]; then
+            echo "::error::PORTFOLIO_DEPLOY_HOOK is not configured; the portfolio will keep the previous CV."
+            exit 1
           fi
-          GH_TOKEN="$PORTFOLIO_DISPATCH_TOKEN" gh api \
-            --method POST \
-            -H "Accept: application/vnd.github+json" \
-            /repos/Izizizzz/faiz-portfolio/dispatches \
-            -f event_type=cv-updated
+          code=$(curl -s -o /tmp/hook.out -w '%{http_code}' -X POST "$PORTFOLIO_DEPLOY_HOOK")
+          echo "deploy hook responded $code"
+          cat /tmp/hook.out
+          test "$code" = "200"
